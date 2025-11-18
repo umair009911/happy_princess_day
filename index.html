@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Princess Day Dua</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* --- CSS STYLING --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffe6ea 0%, #ffd1dc 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #5a3e45;
+            overflow-x: hidden;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-size: 3rem;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 90%;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Section */
+        .header {
+            margin-top: 30px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: #ff69b4;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Photo Frame */
+        .photo-frame {
+            margin: 30px auto;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid #d4af37;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+            background-color: #fff;
+            animation: zoomIn 1.5s ease;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Crown Icon overlay */
+        .crown-icon {
+            font-size: 3rem;
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: float 3s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        /* The Card */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(168, 56, 96, 0.1);
+            margin-top: 20px;
+            margin-bottom: 50px;
+            animation: fadeInUp 2s ease;
+            min-height: 300px;
+            /* Keeps card size stable during transition */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        #card-content {
+            transition: opacity 1s ease;
+        }
+
+        .card p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .highlight {
+            color: #ff69b4;
+            font-weight: bold;
+        }
+
+        /* The "I Wanna Be Yours" Hidden Message */
+        #final-message {
+            display: none;
+            /* Hidden initially */
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #d4af37;
+            /* Gold */
+            text-shadow: 0px 0px 15px rgba(255, 105, 180, 0.5);
+            animation: pulseHeart 2s infinite ease-in-out;
+            width: 100%;
+        }
+
+        /* Button */
+        .btn {
+            background: linear-gradient(45deg, #d4af37, #f3e5ab);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: bold;
+            color: #5a3e45;
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            transition: transform 0.2s;
+            outline: none;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Animations */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(-50%, 0);
+            }
+
+            50% {
+                transform: translate(-50%, -10px);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulseHeart {
+            0% {
+                transform: scale(1);
+                text-shadow: 0px 0px 15px rgba(255, 105, 180, 0.5);
+            }
+
+            50% {
+                transform: scale(1.1);
+                text-shadow: 0px 0px 30px rgba(255, 105, 180, 0.8);
+            }
+
+            100% {
+                transform: scale(1);
+                text-shadow: 0px 0px 15px rgba(255, 105, 180, 0.5);
+            }
+        }
+
+        /* Exploding Hearts */
+        .exploding-heart {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="loveSong" loop>
+        <source src="./song.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="container">
+        <div class="header">
+            <div style="position: relative;">
+                <div class="crown-icon">👑</div>
+                <div class="photo-frame">
+                    <img src="./image.jpg" alt="My Princess">
+                </div>
+            </div>
+            <h1>Happy Princess Day</h1>
+            <div class="subtitle">To My Royal Highness</div>
+        </div>
+
+        <div class="card">
+            <div id="card-content">
+                <p>
+                    <span style="font-size: 24px; font-weight: 600;">They</span> say a princess is defined by her crown, but yours is invisible. You wear it in the way you
+                    smile, the way you care, and the way you make my world brighter just by being in it.
+                </p>
+                <p>
+                    You are beautiful not just because of your <span class="highlight">sparkling eyes</span>, but
+                    because of your kind heart. You handle life with grace that leaves me in awe.
+                </p>
+                <p>
+                    Today isn't just about a title; it's a reminder that you deserve to be treated like royalty.
+                </p>
+                <p>
+                    You are my earth and i am the moon orbiting around you 
+                </p>
+                <p style="text-align: center;"><strong>I love you! ❤️</strong></p>
+
+                <div style="text-align: center;">
+                    <button class="btn" onclick="revealLove()">Click Here</button>
+                </div>
+            </div>
+
+            <div id="final-message">
+                I <br> Wanna <br> Be <br> Yours <br>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function revealLove() {
+            // 1. Play Music
+            var audio = document.getElementById("loveSong");
+            audio.volume = 0.6;
+            audio.play().catch(e => console.log("Play error:", e));
+
+            // 2. Fade out text, Fade in "I Wanna Be Yours"
+            const content = document.getElementById('card-content');
+            const message = document.getElementById('final-message');
+
+            content.style.opacity = '0';
+
+            setTimeout(() => {
+                content.style.display = 'none';
+                message.style.display = 'block';
+
+                // Trigger subtle fade in for message
+                message.style.opacity = '0';
+                let op = 0;
+                let timer = setInterval(function () {
+                    if (op >= 1) {
+                        clearInterval(timer);
+                    }
+                    message.style.opacity = op;
+                    message.style.filter = 'alpha(opacity=' + op * 100 + ")";
+                    op += 0.1;
+                }, 50);
+            }, 1000); // Wait 1 sec for fade out
+
+            // 3. EXPLODE HEARTS
+            for (let i = 0; i < 100; i++) {
+                createExplodingHeart();
+            }
+
+            // 4. Continue gentle rain
+            setInterval(createFloatingHeart, 400);
+        }
+
+        function createExplodingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('exploding-heart');
+            heart.innerHTML = ['💖', '👑', '🌸', '✨', '💍'][Math.floor(Math.random() * 5)];
+            document.body.appendChild(heart);
+
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = 10 + Math.random() * 20;
+
+            // Spread calculation
+            const tx = Math.cos(angle) * (window.innerWidth / 1.5) * (Math.random());
+            const ty = Math.sin(angle) * (window.innerHeight / 1.5) * (Math.random());
+
+            heart.animate([
+                { transform: 'translate(-50%, -50%) scale(0.5)', opacity: 1 },
+                { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(1.5) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: 2000 + Math.random() * 1000,
+                easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
+                fill: 'forwards'
+            });
+
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.style.position = 'fixed';
+            heart.style.top = '110vh';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+            heart.style.opacity = Math.random();
+            heart.style.zIndex = '1';
+            heart.innerHTML = '❤️';
+            heart.style.transition = 'transform 5s linear';
+            document.body.appendChild(heart);
+
+            requestAnimationFrame(() => {
+                heart.style.transform = 'translateY(-120vh)';
+            });
+            setTimeout(() => heart.remove(), 5000);
+        }
+    </script>
+</body>
+
+</html>
